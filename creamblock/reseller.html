@@ -14,11 +14,11 @@
   </head>
   <body class="bg-mist font-body leading-relaxed text-ink">
     <a class="skip sr-only focus:not-sr-only focus:absolute focus:left-0 focus:top-0 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white" href="#main">Skip to content</a>
-    <header class="site-header sticky top-0 z-20 border-b-2 border-ink bg-mist">
+    <header class="site-header sticky top-0 z-20 border-b-2 border-ink bg-mist transition-shadow">
       <div class="wrap nav mx-auto w-[min(1080px,100%-2rem)] flex flex-wrap items-center gap-4 py-2">
         <a href="index.html" aria-label="The Cream Block home"><img class="h-11 w-11 rounded-lg border-2 border-ink" src="https://placehold.co/120x120/f5f9ff/4b14c4?text=LOGO" alt="The Cream Block logo" /></a>
-        <ul class="hidden list-none gap-x-6 p-0 md:ml-2 md:mr-auto md:flex md:w-auto md:flex-row"><li><a href="flavors.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Graham bars</a></li><li><a href="index.html#large-orders" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Large orders</a></li><li><a href="reseller.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink on !border-purple !text-purple" aria-current="page">Resell with us</a></li><li><a href="about.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">About</a></li><li><a href="contact.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Contact</a></li></ul>
-        <a class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40 !px-4 !py-1.5 !text-base hidden md:inline-block" href="contact.html?type=large-order">Get a bulk quote</a>
+        <ul class="hidden list-none gap-x-6 p-0 md:ml-2 md:mr-auto md:flex md:w-auto md:flex-row"><li><a href="flavors.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline transition-colors hover:border-ink ">Graham bars</a></li><li><a href="index.html#large-orders" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline transition-colors hover:border-ink ">Large orders</a></li><li><a href="reseller.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline transition-colors hover:border-ink on !border-purple !text-purple" aria-current="page">Resell with us</a></li><li><a href="about.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline transition-colors hover:border-ink ">About</a></li><li><a href="contact.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline transition-colors hover:border-ink ">Contact</a></li></ul>
+        <a class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition duration-150 hover:-translate-y-0.5 active:translate-y-0 active:scale-[.98] hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40 !px-4 !py-1.5 !text-base hidden md:inline-block" href="contact.html?type=large-order">Get a bulk quote</a>
       </div>
     </header>
     <main id="main">
@@ -27,7 +27,7 @@
           <div>
             <h1 class="font-display text-4xl font-normal leading-none text-white md:text-6xl mb-3">Sell the thick ones.</h1>
             <p class="max-w-[52ch] text-lg">Reseller prices start at 24 bars. Your customers get a bar that's actually an inch thick, and you keep the difference.</p>
-            <div class="btns mt-5 flex flex-wrap gap-3"><a class="inline-block rounded-lg border-2 border-white bg-white px-5 py-2.5 font-display text-lg text-ink no-underline transition-colors hover:border-sky hover:bg-sky" href="#apply">Apply to resell</a><a class="inline-block rounded-lg border-2 border-white px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:bg-white hover:text-ink" href="#calc">Check your profit</a></div>
+            <div class="btns mt-5 flex flex-wrap gap-3"><a class="inline-block rounded-lg border-2 border-white bg-white px-5 py-2.5 font-display text-lg text-ink no-underline transition duration-150 hover:-translate-y-0.5 active:translate-y-0 active:scale-[.98] hover:border-sky hover:bg-sky" href="#apply">Apply to resell</a><a class="inline-block rounded-lg border-2 border-white px-5 py-2.5 font-display text-lg text-white no-underline transition duration-150 hover:bg-white hover:text-ink" href="#calc">Check your profit</a></div>
           </div>
           <div class="bar-stage relative w-[min(320px,80%)] justify-self-center pr-[70px]">
             <div class="bar"><div class="g"></div><div class="c"></div><div class="g"></div></div>
@@ -67,7 +67,7 @@
             <input type="hidden" name="topic" value="reseller" />
             <label class="font-extrabold">Bars per week (estimate) <input class="w-full rounded-lg border-2 border-ink bg-white px-3 py-2 aria-[invalid=true]:border-red-700 aria-[invalid=true]:bg-red-50 font-normal" name="message" required inputmode="numeric" /></label>
             <div class="msg hidden" role="status"></div>
-            <button class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40" type="submit">Send application</button>
+            <button class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition duration-150 hover:-translate-y-0.5 active:translate-y-0 active:scale-[.98] hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40" type="submit">Send application</button>
           </form>
         </div>
       </section>

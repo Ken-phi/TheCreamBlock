@@ -15,10 +15,11 @@ const DISCOUNTS = [
 const pctFor = (bars) => DISCOUNTS.reduce((p, d) => (bars >= d.min ? d.pct : p), 0);
 const php = (n) => "PHP " + n.toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const params = new URLSearchParams(location.search);
+const bump = (el, c = "pop") => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
 const cx = (el, str, on) => str.split(" ").forEach((c) => el.classList.toggle(c, on));
 
-const BTN = "inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40";
-const STEP = "w-10 shrink-0 rounded-lg border-2 border-ink bg-sky font-display text-xl hover:bg-[#a9d0ff]";
+const BTN = "inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition duration-150 hover:-translate-y-0.5 active:translate-y-0 active:scale-[.98] hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40";
+const STEP = "w-10 shrink-0 rounded-lg border-2 border-ink bg-sky font-display text-xl transition active:scale-90 hover:bg-[#a9d0ff]";
 const ROW = "row flex justify-between border-t border-ink/15 py-1.5 tabular-nums";
 
 document.querySelectorAll("#year").forEach((e) => (e.textContent = new Date().getFullYear()));
@@ -95,12 +96,16 @@ document.querySelectorAll("[data-calc]").forEach((box) => {
       if (q) lines.push(f.name + " x" + q);
     });
     const pct = pctFor(bars), disc = Math.round(sub * pct) / 100, total = sub - disc;
+    const was = $(".total").textContent;
     $(".total").textContent = php(total);
+    if (was && was !== php(total)) bump($(".total"));
     $(".bars").textContent = bars;
     $(".sub").textContent = php(sub);
     $(".pct").textContent = pct ? "(" + pct + "%)" : "";
     $(".disc").textContent = pct ? "-" + php(disc) : "none yet";
     if (resell) $(".disc2").textContent = php(disc);
+    if (box._p !== undefined && box._p !== pct) bump($(".hint"));
+    box._p = pct;
     const next = DISCOUNTS.find((d) => d.min > bars);
     $(".hint").textContent = !bars ? "Add some bars to start your order."
       : next ? "Add " + (next.min - bars) + " more bars (any flavor) for " + next.pct + "% off." : "Top discount unlocked.";
@@ -143,6 +148,7 @@ if (fb.length) {
       let shown = 0;
       grid.querySelectorAll(".card").forEach((c) => {
         const hide = b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f;
+        if (!hide && c.classList.contains("hidden")) bump(c, "fade");
         c.classList.toggle("hidden", hide);
         if (!hide) shown++;
       });
@@ -217,3 +223,22 @@ document.querySelectorAll("form[data-form]").forEach((f) => {
     }, 700);
   });
 });
+
+/* ---- Mini animations (all skipped when the visitor prefers reduced motion) ---- */
+const header = document.querySelector(".site-header");
+if (header) {
+  const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  /* One gentle rise-in for list items and form blocks, staggered within each group. Nothing else scrolls in. */
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.15 });
+  document.querySelectorAll(".menu, .why, .steps, .two, .grid").forEach((group) =>
+    [...group.children].forEach((el, i) => {
+      el.style.setProperty("--d", Math.min(i, 4) * 70 + "ms");
+      el.classList.add("reveal");
+      io.observe(el);
+    }),
+  );
+}
