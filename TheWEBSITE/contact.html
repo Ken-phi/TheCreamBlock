@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact | The Cream Block</title>
+    <meta name="description" content="Thick, cheap ice cream graham bars. Big orders and resellers welcome." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;800&display=swap" />
+    <!-- DEV: Tailwind v3 Play CDN. For production, use the CLI build (see README notes) and replace this script. -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="tailwind.config.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-mist font-body leading-relaxed text-ink">
+    <a class="skip sr-only focus:not-sr-only focus:absolute focus:left-0 focus:top-0 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white" href="#main">Skip to content</a>
+    <header class="site-header sticky top-0 z-20 border-b-2 border-ink bg-mist">
+      <div class="wrap nav mx-auto w-[min(1080px,100%-2rem)] flex flex-wrap items-center gap-4 py-2">
+        <a href="index.html" aria-label="The Cream Block home"><img class="h-11 w-11 rounded-lg border-2 border-ink" src="https://placehold.co/120x120/f5f9ff/4b14c4?text=LOGO" alt="The Cream Block logo" /></a>
+        <ul class="hidden list-none gap-x-6 p-0 md:ml-2 md:mr-auto md:flex md:w-auto md:flex-row"><li><a href="flavors.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Graham bars</a></li><li><a href="index.html#large-orders" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Large orders</a></li><li><a href="reseller.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Resell with us</a></li><li><a href="about.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">About</a></li><li><a href="contact.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink on !border-purple !text-purple" aria-current="page">Contact</a></li></ul>
+        <a class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40 !px-4 !py-1.5 !text-base hidden md:inline-block" href="contact.html?type=large-order">Get a bulk quote</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="mx-auto w-[min(1080px,100%-2rem)]">
+        <section class="head pb-5 pt-10"><h1 class="font-display text-4xl font-normal leading-none text-ink md:text-6xl mb-3">Order or ask</h1><p class="mb-4 max-w-[62ch]">Single bars, <b>large orders</b>, or <b>reseller</b> orders: tell us what you need.</p></section>
+        <section class="two grid items-start gap-10 pb-12 md:grid-cols-2">
+          <form data-form novalidate class="grid gap-4">
+            <label class="font-extrabold">Name <input class="w-full rounded-lg border-2 border-ink bg-white px-3 py-2 aria-[invalid=true]:border-red-700 aria-[invalid=true]:bg-red-50 font-normal" name="name" required autocomplete="name" /></label>
+            <label class="font-extrabold">Email or phone <input class="w-full rounded-lg border-2 border-ink bg-white px-3 py-2 aria-[invalid=true]:border-red-700 aria-[invalid=true]:bg-red-50 font-normal" name="contact" required /></label>
+            <label class="font-extrabold">What's this about?
+              <select class="w-full rounded-lg border-2 border-ink bg-white px-3 py-2 aria-[invalid=true]:border-red-700 aria-[invalid=true]:bg-red-50 font-normal" name="topic" required>
+                <option value="">Choose one</option>
+                <option value="coffee-mallows">Coffee Mallows</option>
+                <option value="magnum">Magnum</option>
+                <option value="classic-oreo">Classic Oreo</option>
+                <option value="ube-cheese">Ube Cheese</option>
+                <option value="large-order">Large order (24+ bars)</option>
+                <option value="reseller">Reseller order</option>
+                <option value="other">Other question</option>
+              </select></label>
+            <label class="font-extrabold">Message
+              <textarea class="w-full rounded-lg border-2 border-ink bg-white px-3 py-2 aria-[invalid=true]:border-red-700 aria-[invalid=true]:bg-red-50 font-normal" name="message" rows="5" required placeholder="How many bars, which flavors, and the date you need them"></textarea></label>
+            <div class="msg hidden" role="status"></div>
+            <button class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40" type="submit">Send message</button>
+          </form>
+          <aside class="info rounded-xl bg-ink p-5 text-mist">
+            <h3 class="font-display text-xl font-normal leading-tight mb-1 text-sky">Find us</h3>
+            <p class="mb-2"><b>Location:</b> Your address, City</p>
+            <p class="mb-2"><b>Hours:</b> Mon to Sun, 10am to 8pm</p>
+            <p class="mb-2"><b>Phone:</b> 09XX XXX XXXX</p>
+            <p class="m-0">Large orders: please message us at least 3 days ahead.</p>
+          </aside>
+        </section>
+      </div>
+    </main>
+    <footer class="bg-ink py-6 text-mist">
+      <div class="mx-auto w-[min(1080px,100%-2rem)] flex flex-wrap justify-between gap-4">
+        <p>&copy; <span id="year">2026</span> The Cream Block. Thick but cheap.</p>
+        <p><a class="text-sky" href="reseller.html">Resell with us</a> &middot; <a class="text-sky" href="contact.html">Contact</a></p>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
