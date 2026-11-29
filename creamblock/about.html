@@ -5,61 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About | The Cream Block</title>
     <meta name="description" content="Thick, cheap ice cream graham bars. Big orders and resellers welcome." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;800&display=swap" />
+    <!-- DEV: Tailwind v3 Play CDN. For production, use the CLI build (see README notes) and replace this script. -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="tailwind.config.js"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="wrap nav">
-        <a href="index.html" aria-label="The Cream Block home"
-          ><img src="https://placehold.co/120x120/fff3e2/4b14c4?text=LOGO" alt="The Cream Block logo"
-        /></a>
-        <ul>
-          <li><a href="flavors.html">Graham bars</a></li>
-          <li><a href="index.html#large-orders">Large orders</a></li>
-          <li><a href="reseller.html">Resell with us</a></li>
-          <li><a href="about.html" class="on" aria-current="page">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <a class="btn" href="contact.html?type=large-order">Get a bulk quote</a>
+  <body class="bg-mist font-body leading-relaxed text-ink">
+    <a class="skip sr-only focus:not-sr-only focus:absolute focus:left-0 focus:top-0 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white" href="#main">Skip to content</a>
+    <header class="site-header sticky top-0 z-20 border-b-2 border-ink bg-mist">
+      <div class="wrap nav mx-auto w-[min(1080px,100%-2rem)] flex flex-wrap items-center gap-4 py-2">
+        <a href="index.html" aria-label="The Cream Block home"><img class="h-11 w-11 rounded-lg border-2 border-ink" src="https://placehold.co/120x120/f5f9ff/4b14c4?text=LOGO" alt="The Cream Block logo" /></a>
+        <ul class="hidden list-none gap-x-6 p-0 md:ml-2 md:mr-auto md:flex md:w-auto md:flex-row"><li><a href="flavors.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Graham bars</a></li><li><a href="index.html#large-orders" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Large orders</a></li><li><a href="reseller.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Resell with us</a></li><li><a href="about.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink on !border-purple !text-purple" aria-current="page">About</a></li><li><a href="contact.html" class="inline-block border-b-[3px] border-transparent py-1 font-display text-lg text-ink no-underline hover:border-ink ">Contact</a></li></ul>
+        <a class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40 !px-4 !py-1.5 !text-base hidden md:inline-block" href="contact.html?type=large-order">Get a bulk quote</a>
       </div>
     </header>
-    <main>
-      <div class="wrap">
-        <section class="head">
-          <h1>Thick on purpose</h1>
-          <p>
-            Most graham bars are thin and pricey. We thought that was backwards, so The Cream Block makes them an inch thick or more and
-            keeps prices low.
-          </p>
-        </section>
-        <section class="why" style="padding-bottom: 4.5rem">
-          <div>
-            <h3>Our rule</h3>
-            <p>If it's under an inch, it doesn't leave the freezer.</p>
-          </div>
-          <div>
-            <h3>Our batches</h3>
-            <p>Small, fresh, real graham. Add your own story here: who you are and why you started.</p>
-          </div>
-          <div>
-            <h3>Our customers</h3>
-            <p>Friends, families, event hosts, and resellers who keep coming back for more.</p>
-          </div>
-        </section>
+    <main id="main">
+      <div class="mx-auto w-[min(1080px,100%-2rem)]">
+        <section class="head pb-5 pt-10"><h1 class="font-display text-4xl font-normal leading-none text-ink md:text-6xl mb-3">Thick on purpose</h1><p class="mb-4 max-w-[62ch] text-lg">Most graham bars are thin and pricey. We thought that was backwards, so The Cream Block makes them an inch thick or more and keeps prices low.</p></section>
+        <section class="why grid gap-6 pb-12 sm:grid-cols-3"><div class="border-t-2 border-ink pt-3"><h3 class="font-display text-xl font-normal leading-tight mb-1">Our rule</h3><p class="m-0">If it's under an inch, it doesn't leave the freezer.</p></div><div class="border-t-2 border-ink pt-3"><h3 class="font-display text-xl font-normal leading-tight mb-1">Our batches</h3><p class="m-0">Small, fresh, real graham. Add your own story here: who you are and why you started.</p></div><div class="border-t-2 border-ink pt-3"><h3 class="font-display text-xl font-normal leading-tight mb-1">Our customers</h3><p class="m-0">Friends, families, event hosts, and resellers who keep coming back for more.</p></div></section>
       </div>
-      <section class="band pad">
-        <div class="wrap">
-          <h2>Order for a crowd</h2>
-          <p>We take large orders for parties and events, and wholesale orders for resellers.</p>
-          <a class="btn alt" href="index.html#large-orders">Price a large order</a>
-          <a class="btn alt" href="reseller.html">Resell with us</a>
-        </div>
-      </section>
+      <section class="band border-y-2 border-ink bg-sky py-10"><div class="mx-auto w-[min(1080px,100%-2rem)] flex flex-wrap items-center justify-between gap-4"><div><h2 class="font-display text-3xl font-normal leading-tight md:text-4xl !mb-1">Order for a crowd</h2><p class="m-0">We take large orders for parties and events, and wholesale orders for resellers.</p></div><div class="flex flex-wrap gap-3"><a class="inline-block rounded-lg border-2 border-ink bg-purple px-5 py-2.5 font-display text-lg text-white no-underline transition-colors hover:border-deep hover:bg-deep aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:opacity-40" href="index.html#large-orders">Price a large order</a><a class="inline-block rounded-lg border-2 border-ink bg-transparent px-5 py-2.5 font-display text-lg text-ink no-underline transition-colors hover:bg-ink hover:text-white" href="reseller.html">Resell with us</a></div></div></section>
     </main>
-    <footer>
-      <div class="wrap">
+    <footer class="bg-ink py-6 text-mist">
+      <div class="mx-auto w-[min(1080px,100%-2rem)] flex flex-wrap justify-between gap-4">
         <p>&copy; <span id="year">2026</span> The Cream Block. Thick but cheap.</p>
-        <p><a href="reseller.html">Resell with us</a> &middot; <a href="contact.html">Contact</a></p>
+        <p><a class="text-sky" href="reseller.html">Resell with us</a> &middot; <a class="text-sky" href="contact.html">Contact</a></p>
       </div>
     </footer>
     <script src="script.js"></script>
